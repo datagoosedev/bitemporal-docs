@@ -1,5 +1,7 @@
 # bitemporal.dev: Point-in-Time Parquet Catalog MCP & REST API
 
+[![bitemporal.dev MCP connector](https://glama.ai/mcp/connectors/dev.bitemporal/pit-parquet-catalog/badges/score.svg)](https://glama.ai/mcp/connectors/dev.bitemporal/pit-parquet-catalog)
+
 Hosted Streamable-HTTP Model Context Protocol (MCP) server and REST API providing zero-lookahead Point-in-Time `AS OF` queries, SQL aggregations, and byte-range Parquet snapshots across **49 bitemporal datasets** spanning SEC Form 4/13F/8-K/424B5 filings, EPA CEMS emissions, state WARN layoff notices, US ISO/RTO generator interconnection queues, FDA/EMA/BASG drug & device shortages, clinical trials, sanctions lists, and AI/GPU cloud pricing feeds.
 
 Every row tracks dual timestamps (`known_time_utc` and `event_time_utc` / `event_period_end_utc`) so backtests, compliance checks, and autonomous research agents only observe facts actually known at a given historical cutoff.
