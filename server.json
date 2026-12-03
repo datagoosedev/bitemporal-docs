@@ -1,0 +1,76 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.bitemporal/pit-parquet-catalog",
+  "title": "bitemporal.dev: Point-in-Time Parquet Catalog MCP",
+  "description": "Zero-lookahead Point-in-Time AS OF slices across 49 SEC, EPA, WARN, energy & AI datasets.",
+  "version": "1.1.1",
+  "websiteUrl": "https://bitemporal.dev",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bitemporal.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer bt_live_... API key, or omit to pay $0.02-$0.08 USDC per query via x402 on Base.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "dataset_count": 49,
+      "tools": [
+        {
+          "name": "list_datasets",
+          "cost": "free",
+          "description": "List available Point-in-Time datasets, temporal bounds, and row counts."
+        },
+        {
+          "name": "describe_dataset",
+          "cost": "free",
+          "description": "Return Arrow schema, known_at/effective_at bounds, and 5-row sample preview."
+        },
+        {
+          "name": "preview_pit_rows",
+          "cost": "free",
+          "description": "Free capped 3-row live preview of the latest records (10 calls/day per IP; no as_of_utc or aggregations)."
+        },
+        {
+          "name": "query_pit_snapshot",
+          "cost": "paid",
+          "description": "Execute AS OF point-in-time slice ($0.02 USDC) or analytical aggregation ($0.08 USDC)."
+        }
+      ],
+      "machine_payments": {
+        "x402_endpoint": "https://bitemporal.dev/mcp",
+        "manifest_url": "https://bitemporal.dev/.well-known/x402.json",
+        "network": "eip155:8453",
+        "currency": "USDC",
+        "prices_usd": {
+          "list_datasets": "0.00",
+          "describe_dataset": "0.00",
+          "preview_pit_rows": "0.00",
+          "query_pit_snapshot_slice": "0.02",
+          "query_pit_snapshot_aggregate": "0.08"
+        }
+      }
+    }
+  },
+  "icons": [
+    {
+      "src": "https://bitemporal.dev/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/bitemporal-dev/bitemporal-docs",
+    "source": "github",
+    "id": "1481525741"
+  }
+}
