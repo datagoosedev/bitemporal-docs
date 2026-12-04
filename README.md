@@ -9,6 +9,7 @@ Every row tracks dual timestamps (`known_time_utc` and `event_time_utc` / `event
 - **Website & Dataset Explorer:** https://bitemporal.dev
 - **Full Catalog Directory (49 Datasets):** https://bitemporal.dev/datasets
 - **Entity & Ticker Profiles (1,500 Entities):** https://bitemporal.dev/entities
+- **Live Upstream Revisions Feed (HTML / JSON / Atom):** https://bitemporal.dev/revisions ([JSON API](https://bitemporal.dev/v1/revisions) | [Atom](https://bitemporal.dev/revisions.xml))
 - **Documentation & Shared 20-Column Schema:** https://bitemporal.dev/docs
 - **Streamable-HTTP MCP Endpoint:** `https://bitemporal.dev/mcp`
 - **MCP Server Card (SEP-1649):** https://bitemporal.dev/.well-known/mcp/server-card.json
@@ -104,3 +105,16 @@ Or invoke pay-per-query HTTP endpoints with `@x402/fetch` or the Python `x402` c
 | **Single-Dataset 30-Day Pass** | `$19` one-time | Unlimited authenticated HTTP & MCP queries for one dataset ([Pricing](https://bitemporal.dev/pricing)). |
 | **Full-Catalog 30-Day Pass** | `$49` one-time | 30-day access across all 49 Parquet datasets and Bearer API bypass ([Upgrade](https://bitemporal.dev/v1/billing/upgrade?tier=pass_all)). |
 | **Ongoing Catalog Subscription** | `$39 / month` | Continuous access, daily incremental releases, and Bearer API bypass ([Subscribe](https://bitemporal.dev/v1/billing/upgrade?tier=foundry_sub)). |
+
+## Reproducible Notebooks (DuckDB `httpfs` + Colab)
+
+| Notebook | Verticals & Datasets | Launch |
+| --- | --- | --- |
+| [`01_power_ai_grid_queues_and_gpu_pricing.ipynb`](notebooks/01_power_ai_grid_queues_and_gpu_pricing.ipynb) | MISO generator queues (`us_miso_gi_queue_pit_v1`), GPU cloud spot rates (`gpu_cloud_pricing_pit_v1`), AI token pricing (`ai_vendor_pricing_limits_pit_v1`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/datagoosedev/bitemporal-docs/blob/main/notebooks/01_power_ai_grid_queues_and_gpu_pricing.ipynb) |
+| [`02_short_interest_regsho_and_insider_clusters.ipynb`](notebooks/02_short_interest_regsho_and_insider_clusters.ipynb) | SEC Form 4 clusters (`sec_form4_cluster_v1`), RegSHO (`regsho_threshold_pit_v1`), UK FCA (`uk_fca_short_positions_pit_v1`), France AMF (`fr_amf_short_positions_pit_v1`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/datagoosedev/bitemporal-docs/blob/main/notebooks/02_short_interest_regsho_and_insider_clusters.ipynb) |
+| [`03_biopharma_drug_shortages_and_clinical_trials.ipynb`](notebooks/03_biopharma_drug_shortages_and_clinical_trials.ipynb) | US FDA shortages (`us_fda_drug_shortages_pit_v1`), EU EMA shortages (`eu_ema_shortages_referrals_pit_v1`), ClinicalTrials.gov (`clinical_trials_pit_v1`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/datagoosedev/bitemporal-docs/blob/main/notebooks/03_biopharma_drug_shortages_and_clinical_trials.ipynb) |
+
+## Runnable Agent Starters (`examples/`)
+
+- [`examples/claude-mcp/`](examples/claude-mcp/README.md) - Claude Code / Claude Desktop / Cursor configs, research prompts, and `mcp_smoke.py` verifying free MCP `initialize`, `tools/list`, `describe_dataset`, and `preview_pit_rows`.
+- [`examples/x402-viem-agent/`](examples/x402-viem-agent/README.md) - Node 22 autonomous starter running `$0.00` live previews and `@x402/fetch` + `viem` Base Mainnet USDC (`$0.02` `as_of_utc`) queries.
