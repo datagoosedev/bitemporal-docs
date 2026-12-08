@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.bitemporal/pit-parquet-catalog",
   "title": "bitemporal.dev: Point-in-Time Parquet Catalog MCP",
-  "description": "Zero-lookahead AS OF slices across 67 SEC, short-borrow, grid, FDA, CMS, GSA, EPA, WARN & AI datasets (50 hot in D1 + 17 R2/DuckDB bulk Parquet).",
+  "description": "Zero-lookahead AS OF slices, entity timelines & macro briefings across 98 SEC, macro, CFTC, FINRA, FDA, crypto & grid feeds.",
   "version": "1.1.2",
   "websiteUrl": "https://bitemporal.dev",
   "remotes": [
@@ -21,12 +21,27 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "dataset_count": 67,
+      "dataset_count": 98,
       "tools": [
         {
           "name": "list_datasets",
           "cost": "free",
-          "description": "List available Point-in-Time datasets, temporal bounds, and row counts."
+          "description": "List or filter available Point-in-Time datasets, temporal bounds, and row counts."
+        },
+        {
+          "name": "lookup_entity",
+          "cost": "free",
+          "description": "Look up a company, agency, or ticker across all 98 datasets for cross-dataset presence and recent filings."
+        },
+        {
+          "name": "get_recent_revisions",
+          "cost": "free",
+          "description": "Fetch the latest upstream regulatory revisions, amendments, and deletions with field-level diffs."
+        },
+        {
+          "name": "get_macro_snapshot",
+          "cost": "free",
+          "description": "Return a single-call live macro briefing covering SOFR, yield curve, TGA/ON RRP, CPI/NFP, stablecoins, and Polymarket odds."
         },
         {
           "name": "describe_dataset",
@@ -51,6 +66,9 @@
         "currency": "USDC",
         "prices_usd": {
           "list_datasets": "0.00",
+          "lookup_entity": "0.00",
+          "get_recent_revisions": "0.00",
+          "get_macro_snapshot": "0.00",
           "describe_dataset": "0.00",
           "preview_pit_rows": "0.00",
           "query_pit_snapshot_slice": "0.02",
